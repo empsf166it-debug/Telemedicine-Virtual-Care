@@ -1,0 +1,198 @@
+/* ==========================================================================
+   TeleCura - Premium Animations
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeftFade {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRightFade {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes floatSmooth {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-10px) rotate(1deg); }
+  75% { transform: translateY(10px) rotate(-1deg); }
+}
+
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Classes (JS Observer)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Initial States for Reveal */
+.reveal-up { transform: translateY(80px); }
+.reveal-left { transform: translateX(80px); }
+.reveal-right { transform: translateX(-80px); }
+.reveal-scale { transform: scale(0.9); }
+
+/* Stagger Delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* --------------------------------------------------------------------------
+   Hover Effects
+   -------------------------------------------------------------------------- */
+/* 3D Tilt Wrapper */
+.tilt-card {
+  transition: transform 0.1s;
+  transform-style: preserve-3d;
+}
+
+.tilt-inner {
+  transform: translateZ(30px); /* Popping out effect */
+}
+
+/* Image Zoom */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Continuous Animations
+   -------------------------------------------------------------------------- */
+.anim-float {
+  animation: floatSmooth 8s ease-in-out infinite;
+}
+.anim-float-fast {
+  animation: floatSmooth 5s ease-in-out infinite reverse;
+}
+
+.anim-blob {
+  animation: blobMorph 8s ease-in-out infinite alternate;
+}
+
+.anim-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.anim-marquee:hover {
+  animation-play-state: paused;
+}
+
+.pulse-wrapper {
+  position: relative;
+}
+.pulse-wrapper::before, .pulse-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  background: var(--color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+.pulse-wrapper::after {
+  animation-delay: 1s;
+}
+
+/* --------------------------------------------------------------------------
+   SVG Line Drawing
+   -------------------------------------------------------------------------- */
+.svg-draw path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+.svg-draw.is-visible path {
+  animation: drawLine 3s ease-in-out forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Page Load Transition
+   -------------------------------------------------------------------------- */
+.page-enter {
+  animation: slideUpFade 1s var(--ease-out-expo) forwards;
+}

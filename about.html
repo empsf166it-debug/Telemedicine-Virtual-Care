@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | TeleCura</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <style>
+    body {
+      background-image: var(--mesh-bg-1);
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    /* ----------------------------------------------------------------------
+       About Hero
+       ---------------------------------------------------------------------- */
+    .about-hero {
+      padding: 200px 0 100px;
+      text-align: center;
+      position: relative;
+    }
+    
+    /* ----------------------------------------------------------------------
+       Company Story
+       ---------------------------------------------------------------------- */
+    .story-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 4rem;
+    }
+    
+    .story-images {
+      position: relative;
+      height: 600px;
+    }
+    
+    .story-img-main {
+      width: 80%;
+      height: 80%;
+      object-fit: cover;
+      border-radius: 40px;
+      position: absolute;
+      top: 0; left: 0;
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .story-img-sub {
+      width: 60%;
+      height: 60%;
+      object-fit: cover;
+      border-radius: 40px;
+      position: absolute;
+      bottom: 0; right: 0;
+      border: 12px solid var(--color-bg-base);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ----------------------------------------------------------------------
+       Statistics Grid
+       ---------------------------------------------------------------------- */
+    .stats-section {
+      background: var(--color-bg-surface);
+      border-top: 1px solid var(--color-border-main);
+      border-bottom: 1px solid var(--color-border-main);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    
+    .stat-item h3 {
+      font-size: var(--text-5xl);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-item p {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    /* ----------------------------------------------------------------------
+       Patient Journey Timeline (SVG)
+       ---------------------------------------------------------------------- */
+    .journey-section {
+      position: relative;
+      padding: 8rem 0;
+    }
+    
+    .timeline-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .timeline-svg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .timeline-svg path {
+      stroke: var(--color-primary);
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+    }
+    
+    .timeline-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .timeline-step:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    
+    .timeline-content {
+      width: 45%;
+      padding: 2rem;
+    }
+    
+    .timeline-node {
+      width: 24px;
+      height: 24px;
+      background: var(--color-bg-base);
+      border: 4px solid var(--color-primary);
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 8px rgba(79, 70, 229, 0.1);
+    }
+
+    /* ----------------------------------------------------------------------
+       Awards
+       ---------------------------------------------------------------------- */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+    
+    .award-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-main);
+      border-radius: 30px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Shine effect */
+    .award-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.7s;
+    }
+    
+    .award-card:hover::before {
+      left: 200%;
+    }
+    
+    .award-icon {
+      font-size: 4rem;
+      color: #FBBF24; /* Gold */
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .story-section { grid-template-columns: 1fr; }
+      .story-images { height: 400px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .awards-grid { grid-template-columns: 1fr; }
+      .timeline-svg { left: 40px; transform: none; }
+      .timeline-node { left: 52px; transform: translateX(-50%); }
+      .timeline-step, .timeline-step:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 80px; margin-bottom: 3rem; }
+      .timeline-content { width: 100%; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo magnetic">
+        <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+        TeleCura
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle magnetic"><i class="ph ph-moon"></i></button>
+        <a href="get-started.html" class="btn btn-primary magnetic">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container reveal reveal-up">
+      <span class="subheading">Who We Are</span>
+      <h1 style="font-size: var(--text-5xl); margin-bottom: 1.5rem;">Democratizing <span class="text-gradient">Healthcare</span>.</h1>
+      <p style="font-size: var(--text-xl); color: var(--color-text-secondary); max-width: 700px; margin: 0 auto;">We believe that everyone deserves instant access to premium medical care, regardless of their location.</p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="section container">
+    <div class="story-grid">
+      <div class="story-visuals reveal reveal-left parallax" data-speed="0.05">
+        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800" alt="Clinic" class="story-img-main">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=600" alt="Doctor" class="story-img-sub anim-float">
+      </div>
+      
+      <div class="story-content reveal reveal-right delay-200">
+        <span class="subheading">Our Journey</span>
+        <h2 style="font-size: var(--text-4xl); margin-bottom: 1.5rem;">Born from a desire to fix a broken system.</h2>
+        <p style="font-size: var(--text-lg); color: var(--color-text-secondary); margin-bottom: 1.5rem;">In 2024, our founders experienced firsthand the immense frustration of waiting weeks to see a specialist for a pressing health concern.</p>
+        <p style="font-size: var(--text-lg); color: var(--color-text-secondary); margin-bottom: 2rem;">By combining top-tier medical expertise with elegant, powerful technology, TeleCura was created to eliminate waiting rooms and geographical barriers entirely.</p>
+        <button class="btn btn-outline magnetic">Meet Our Team</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="section stats-section">
+    <div class="container stats-grid">
+      <div class="stat-item reveal reveal-scale">
+        <h3><span class="counter-value" data-target="99" data-suffix="%">0</span></h3>
+        <p>Patient Satisfaction</p>
+      </div>
+      <div class="stat-item reveal reveal-scale delay-100">
+        <h3><span class="counter-value" data-target="500" data-suffix="+">0</span></h3>
+        <p>Board Certified Doctors</p>
+      </div>
+      <div class="stat-item reveal reveal-scale delay-200">
+        <h3><span class="counter-value" data-target="10" data-suffix="M+">0</span></h3>
+        <p>Consultations</p>
+      </div>
+      <div class="stat-item reveal reveal-scale delay-300">
+        <h3><span class="counter-value" data-target="24" data-suffix="/7">0</span></h3>
+        <p>Available Support</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Timeline -->
+  <section class="journey-section">
+    <div class="container">
+      <div class="reveal reveal-up" style="text-align: center; margin-bottom: 6rem;">
+        <span class="subheading">How It Works</span>
+        <h2 style="font-size: var(--text-4xl);">The Patient Journey.</h2>
+      </div>
+      
+      <div class="timeline-container">
+        <!-- SVG Line Drawing -->
+        <svg class="timeline-svg svg-draw" viewBox="0 0 40 800" preserveAspectRatio="none">
+          <path d="M20,0 C20,200 20,400 20,600 C20,800 20,800 20,800"></path>
+        </svg>
+        
+        <div class="timeline-step reveal reveal-left">
+          <div class="timeline-content glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;"><i class="ph-fill ph-user-plus"></i></div>
+              <h3>1. Create Profile</h3>
+              <p style="color: var(--color-text-secondary);">Sign up and securely enter your medical history in under 5 minutes.</p>
+            </div>
+          </div>
+          <div class="timeline-node"></div>
+        </div>
+        
+        <div class="timeline-step reveal reveal-right">
+          <div class="timeline-content glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;"><i class="ph-fill ph-magnifying-glass"></i></div>
+              <h3>2. AI Triage</h3>
+              <p style="color: var(--color-text-secondary);">Our intelligent assistant analyzes your symptoms to recommend the perfect specialist.</p>
+            </div>
+          </div>
+          <div class="timeline-node"></div>
+        </div>
+        
+        <div class="timeline-step reveal reveal-left">
+          <div class="timeline-content glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;"><i class="ph-fill ph-video-camera"></i></div>
+              <h3>3. Consult</h3>
+              <p style="color: var(--color-text-secondary);">Join a secure, high-definition video call with your doctor from any device.</p>
+            </div>
+          </div>
+          <div class="timeline-node"></div>
+        </div>
+        
+        <div class="timeline-step reveal reveal-right">
+          <div class="timeline-content glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div style="font-size: 2rem; color: var(--color-primary); margin-bottom: 1rem;"><i class="ph-fill ph-pill"></i></div>
+              <h3>4. Treatment</h3>
+              <p style="color: var(--color-text-secondary);">Receive your diagnosis, digital prescriptions, and continuous follow-up care.</p>
+            </div>
+          </div>
+          <div class="timeline-node"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="section" style="background: var(--color-bg-surface); border-top: 1px solid var(--color-border-main);">
+    <div class="container">
+      <div class="reveal reveal-up" style="text-align: center; margin-bottom: 4rem;">
+        <span class="subheading">Recognition</span>
+        <h2 style="font-size: var(--text-4xl);">Awards & Certifications.</h2>
+      </div>
+      
+      <div class="awards-grid">
+        <div class="award-card reveal reveal-scale">
+          <div class="award-icon"><i class="ph-fill ph-medal"></i></div>
+          <h3>Best Health Tech</h3>
+          <p style="color: var(--color-text-secondary);">Global Tech Awards 2025</p>
+        </div>
+        <div class="award-card reveal reveal-scale delay-100">
+          <div class="award-icon"><i class="ph-fill ph-shield-check"></i></div>
+          <h3>HIPAA Certified</h3>
+          <p style="color: var(--color-text-secondary);">100% compliant and secure.</p>
+        </div>
+        <div class="award-card reveal reveal-scale delay-200">
+          <div class="award-icon"><i class="ph-fill ph-trophy"></i></div>
+          <h3>#1 Telemedicine App</h3>
+          <p style="color: var(--color-text-secondary);">Medical Association Review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer (Same structure as index) -->
+  <footer class="footer">
+    <div class="footer-curve"></div>
+    <div class="container" style="padding-top: 4rem;">
+      <div class="footer-cta reveal reveal-up">
+        <h2 class="text-gradient">Join our growing team.</h2>
+        <p style="font-size: var(--text-lg); color: var(--color-text-secondary); margin-bottom: 2rem;">We are always looking for passionate healthcare professionals.</p>
+        <a href="contact.html" class="btn btn-primary magnetic" style="padding: 1.5rem 3rem; font-size: var(--text-lg); background: var(--color-teal);">View Open Positions <i class="ph ph-briefcase"></i></a>
+      </div>
+      
+      <div class="footer-grid">
+        <div class="reveal reveal-up">
+          <a href="index.html" class="logo magnetic" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+            TeleCura
+          </a>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
+          <div>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-100">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="services.html">How it works</a></li>
+            <li><a href="services.html">Pricing</a></li>
+            <li><a href="#">AI Assistant</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-200">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-300">
+          <h4>Newsletter</h4>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">Subscribe to get health tips.</p>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Email" style="padding: 0.5rem 1rem; border-radius: 100px; border: 1px solid var(--color-border-main); background: var(--color-bg-base); width: 100%; color: var(--color-text-primary);">
+            <button class="btn btn-primary magnetic" style="padding: 0.5rem 1rem;"><i class="ph ph-paper-plane-right"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 TeleCura. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

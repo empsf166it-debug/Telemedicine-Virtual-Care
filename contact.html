@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | TeleCura</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <style>
+    body {
+      background-image: var(--mesh-bg-1);
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    /* ----------------------------------------------------------------------
+       Contact Layout
+       ---------------------------------------------------------------------- */
+    .contact-hero {
+      padding: 180px 0 60px;
+      text-align: center;
+    }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      margin-bottom: var(--section-padding);
+    }
+    
+    /* ----------------------------------------------------------------------
+       Contact Info
+       ---------------------------------------------------------------------- */
+    .info-list {
+      list-style: none;
+    }
+    
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .info-icon {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-main);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .info-list h4 {
+      font-size: var(--text-xl);
+      margin-bottom: 0.5rem;
+    }
+    
+    .info-list p {
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+    
+    .emergency-card {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 24px;
+      padding: 2rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .emergency-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.2) 0%, transparent 60%);
+      animation: pulseRing 3s infinite;
+      z-index: 0;
+    }
+    
+    .emergency-card > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ----------------------------------------------------------------------
+       Form Styles (Premium Floating)
+       ---------------------------------------------------------------------- */
+    .form-glass {
+      padding: 3rem;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 1rem 0;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--color-border-main);
+      color: var(--color-text-primary);
+      font-size: var(--text-base);
+      transition: all 0.3s;
+      outline: none;
+    }
+    
+    .form-control:focus {
+      border-bottom-color: var(--color-primary);
+    }
+    
+    .form-label {
+      position: absolute;
+      top: 1rem;
+      left: 0;
+      color: var(--color-text-muted);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    
+    .form-control:focus ~ .form-label,
+    .form-control:not(:placeholder-shown) ~ .form-label {
+      top: -10px;
+      font-size: var(--text-xs);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    /* ----------------------------------------------------------------------
+       Map Overlay
+       ---------------------------------------------------------------------- */
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      border-radius: 40px;
+      overflow: hidden;
+      margin-bottom: var(--section-padding);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .map-wrapper iframe {
+      width: 100%; height: 100%; border: 0;
+      filter: grayscale(100%) invert(90%) hue-rotate(180deg);
+    }
+    
+    [data-theme="dark"] .map-wrapper iframe {
+      filter: grayscale(100%) invert(10%) hue-rotate(180deg);
+    }
+
+    @media (max-width: 992px) {
+      .contact-container { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo magnetic">
+        <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+        TeleCura
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle magnetic"><i class="ph ph-moon"></i></button>
+        <a href="get-started.html" class="btn btn-primary magnetic">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="container reveal reveal-up">
+      <span class="subheading">Get in Touch</span>
+      <h1 style="font-size: var(--text-5xl); margin-bottom: 1.5rem;">We're here to <span class="text-gradient">help</span>.</h1>
+      <p style="font-size: var(--text-xl); color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">Reach out to our support team for any inquiries, or book your consultation directly.</p>
+    </div>
+  </section>
+
+  <!-- Contact Grid -->
+  <div class="container contact-container">
+    <div class="contact-sidebar reveal reveal-left">
+      <ul class="info-list">
+        <li>
+          <div class="info-icon"><i class="ph-fill ph-map-pin"></i></div>
+          <div>
+            <h4>Headquarters</h4>
+            <p>123 Medical Innovation Way,<br>New York, NY 10001, USA</p>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon"><i class="ph-fill ph-phone-call"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p>Main: +1 (800) 123-4567<br>Support: +1 (800) 123-8901</p>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon"><i class="ph-fill ph-envelope-simple"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>support@telecura.com<br>partners@telecura.com</p>
+          </div>
+        </li>
+      </ul>
+      
+      <div class="emergency-card tilt-card">
+        <div class="tilt-inner">
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <i class="ph-fill ph-warning-circle" style="font-size: 2rem; color: #ef4444;"></i>
+            <h4 style="color: #ef4444; font-size: var(--text-lg);">Medical Emergency?</h4>
+          </div>
+          <p style="color: rgba(239, 68, 68, 0.8);">If you are experiencing a life-threatening emergency, please call 911 or visit the nearest emergency room immediately.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-form reveal reveal-right delay-200">
+      <div class="glass-panel form-glass">
+        <h3 style="font-size: var(--text-3xl); margin-bottom: 2rem;">Send a message</h3>
+        
+        <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="fname" class="form-control" placeholder=" ">
+              <label for="fname" class="form-label">First Name</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="lname" class="form-control" placeholder=" ">
+              <label for="lname" class="form-label">Last Name</label>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <input type="email" id="email" class="form-control" placeholder=" ">
+              <label for="email" class="form-label">Email Address</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" class="form-control" placeholder=" ">
+              <label for="phone" class="form-label">Phone Number</label>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <input type="text" id="subject" class="form-control" placeholder=" ">
+            <label for="subject" class="form-label">Subject</label>
+          </div>
+          
+          <div class="form-group">
+            <textarea id="msg" class="form-control" placeholder=" "></textarea>
+            <label for="msg" class="form-label">How can we help you?</label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary magnetic" style="width: 100%;">Send Message <i class="ph ph-paper-plane-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="container reveal reveal-up">
+    <div class="map-wrapper">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1654181284453!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  <!-- Premium Footer (Same structure as index) -->
+  <footer class="footer">
+    <div class="footer-curve"></div>
+    <div class="container" style="padding-top: 4rem;">
+      <div class="footer-cta reveal reveal-up" style="display: flex; gap: 2rem; justify-content: center; align-items: center; background: var(--color-bg-overlay); padding: 3rem; border-radius: 30px; border: 1px solid var(--color-border-main); max-width: 800px; margin: 0 auto var(--section-padding);">
+        <div style="text-align: left;">
+          <h2 style="font-size: var(--text-3xl); margin-bottom: 0.5rem;">Download Our App</h2>
+          <p style="color: var(--color-text-secondary);">Manage appointments on the go.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-primary magnetic" style="padding: 1rem 1.5rem;"><i class="ph-fill ph-apple-logo"></i> iOS</button>
+          <button class="btn btn-outline magnetic" style="padding: 1rem 1.5rem;"><i class="ph-fill ph-google-play-logo"></i> Android</button>
+        </div>
+      </div>
+      
+      <div class="footer-grid">
+        <div class="reveal reveal-up">
+          <a href="index.html" class="logo magnetic" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+            TeleCura
+          </a>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
+          <div>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-100">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="services.html">How it works</a></li>
+            <li><a href="services.html">Pricing</a></li>
+            <li><a href="#">AI Assistant</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-200">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-300">
+          <h4>Newsletter</h4>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">Subscribe to get health tips.</p>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Email" style="padding: 0.5rem 1rem; border-radius: 100px; border: 1px solid var(--color-border-main); background: var(--color-bg-base); width: 100%; color: var(--color-text-primary);">
+            <button class="btn btn-primary magnetic" style="padding: 0.5rem 1rem;"><i class="ph ph-paper-plane-right"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 TeleCura. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

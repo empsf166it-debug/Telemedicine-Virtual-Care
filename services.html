@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | TeleCura</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  
+  <style>
+    body {
+      background-image: var(--mesh-bg-1);
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    /* ----------------------------------------------------------------------
+       Hero
+       ---------------------------------------------------------------------- */
+    .services-hero {
+      padding: 160px 0 100px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      width: 100%;
+      height: 120px;
+      fill: var(--color-bg-base);
+    }
+
+    /* ----------------------------------------------------------------------
+       Services Alternate Layout
+       ---------------------------------------------------------------------- */
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      margin-bottom: 8rem;
+    }
+    
+    .service-row:last-child {
+      margin-bottom: 0;
+    }
+    
+    .service-row:nth-child(even) {
+      direction: rtl;
+    }
+    
+    .service-row:nth-child(even) .service-content {
+      direction: ltr;
+    }
+    
+    .service-visual {
+      position: relative;
+    }
+    
+    .service-visual img {
+      border-radius: 40px;
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .service-blob {
+      position: absolute;
+      top: -10%; left: -10%;
+      width: 120%; height: 120%;
+      background: radial-gradient(circle, var(--color-secondary), transparent 60%);
+      opacity: 0.2;
+      z-index: -1;
+      filter: blur(40px);
+    }
+    
+    .floating-icon {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--color-border-light);
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      color: var(--color-primary);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .pos-1 { top: 10%; right: -5%; }
+    .pos-2 { bottom: 15%; left: -5%; }
+
+    .service-content h2 {
+      font-size: var(--text-4xl);
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-features {
+      list-style: none;
+      margin: 2rem 0;
+    }
+    
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: var(--text-lg);
+    }
+    
+    .service-features i {
+      color: var(--color-accent);
+      font-size: 1.5rem;
+    }
+
+    /* ----------------------------------------------------------------------
+       3D Pricing
+       ---------------------------------------------------------------------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .pricing-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-main);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-glass);
+      border-radius: 30px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .pricing-card.popular {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+    }
+    
+    .pricing-card .tilt-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      align-items: center;
+    }
+    
+    .popular-badge {
+      display: inline-block;
+      background: var(--gradient-glow);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+    
+    .price-value {
+      font-size: var(--text-5xl);
+      font-weight: 800;
+      color: var(--color-text-display);
+      margin: 2rem 0;
+      font-family: var(--font-heading);
+    }
+    
+    .price-value span {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+
+    /* ----------------------------------------------------------------------
+       Insurance
+       ---------------------------------------------------------------------- */
+    .insurance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    
+    .insurance-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-main);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      height: 120px;
+    }
+    
+    .insurance-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-text-primary);
+      font-family: var(--font-heading);
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transition: all 0.3s;
+    }
+    
+    .insurance-card:hover .insurance-logo {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    
+    .insurance-logo i {
+      font-size: 2rem;
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 992px) {
+      .service-row, .service-row:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+        gap: 3rem;
+      }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="index.html" class="logo magnetic">
+        <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+        TeleCura
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle magnetic"><i class="ph ph-moon"></i></button>
+        <a href="get-started.html" class="btn btn-primary magnetic">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="services-hero">
+    <div class="container reveal reveal-scale">
+      <span class="subheading">What We Do</span>
+      <h1 style="font-size: var(--text-5xl); margin-bottom: 1.5rem;">Comprehensive <span class="text-gradient">Virtual Care</span>.</h1>
+      <p style="font-size: var(--text-xl); color: var(--color-text-secondary); max-width: 700px; margin: 0 auto;">Everything you need for your health, seamlessly accessible from any device.</p>
+    </div>
+    
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,60 C480,180 960,-60 1440,60 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Service Sections -->
+  <section class="section" style="background: var(--color-bg-base); padding-top: 0;">
+    <div class="container">
+      
+      <!-- Video Consultation -->
+      <div class="service-row">
+        <div class="service-visual reveal reveal-left parallax" data-speed="0.05">
+          <div class="service-blob"></div>
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800" alt="Video Call">
+          <div class="floating-icon pos-1 anim-float"><i class="ph-fill ph-video-camera"></i></div>
+        </div>
+        <div class="service-content reveal reveal-right delay-200">
+          <span class="subheading">Direct Access</span>
+          <h2>Secure Video Consultations.</h2>
+          <p style="font-size: var(--text-lg); color: var(--color-text-secondary);">Connect with board-certified physicians in high definition. Our platform ensures military-grade encryption for your absolute privacy.</p>
+          <ul class="service-features">
+            <li><i class="ph-fill ph-check-circle"></i> On-demand or scheduled</li>
+            <li><i class="ph-fill ph-check-circle"></i> End-to-end encryption</li>
+            <li><i class="ph-fill ph-check-circle"></i> Multi-participant support for family members</li>
+          </ul>
+          <button class="btn btn-primary magnetic">Book Now</button>
+        </div>
+      </div>
+      
+      <!-- Online Prescription -->
+      <div class="service-row">
+        <div class="service-visual reveal reveal-right parallax" data-speed="0.05">
+          <div class="service-blob" style="background: radial-gradient(circle, var(--color-accent), transparent 60%);"></div>
+          <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&q=80&w=800" alt="Prescription">
+          <div class="floating-icon pos-2 anim-float-fast"><i class="ph-fill ph-pill"></i></div>
+        </div>
+        <div class="service-content reveal reveal-left delay-200">
+          <span class="subheading">Pharmacy Integration</span>
+          <h2>Digital Prescriptions.</h2>
+          <p style="font-size: var(--text-lg); color: var(--color-text-secondary);">Our physicians can prescribe medications during your virtual visit and send them instantly to your preferred local pharmacy.</p>
+          <ul class="service-features">
+            <li><i class="ph-fill ph-check-circle"></i> Instant digital routing</li>
+            <li><i class="ph-fill ph-check-circle"></i> Easy refill requests</li>
+            <li><i class="ph-fill ph-check-circle"></i> Medication interaction checker</li>
+          </ul>
+          <button class="btn btn-outline magnetic">Learn More</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section">
+    <div class="container">
+      <div class="reveal reveal-up" style="text-align: center; margin-bottom: 4rem;">
+        <span class="subheading">Transparent</span>
+        <h2 style="font-size: var(--text-4xl);">Simple Pricing Plans.</h2>
+      </div>
+      
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="pricing-card tilt-card reveal reveal-up">
+          <div class="tilt-inner" style="width: 100%;">
+            <h3 style="font-size: var(--text-2xl); text-align: center;">Pay As You Go</h3>
+            <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: 2rem;">For occasional visits</p>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <span style="font-size: var(--text-5xl); font-weight: 800;">$49</span><span style="color: var(--color-text-secondary);">/visit</span>
+            </div>
+            
+            <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; flex-grow: 1; width: 100%;">
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> 15-min consultation</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> Digital prescription</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> Basic support</li>
+            </ul>
+            
+            <button class="btn btn-outline" style="width: 100%; margin-top: auto;">Select Plan</button>
+          </div>
+        </div>
+        
+        <!-- Premium -->
+        <div class="pricing-card popular tilt-card reveal reveal-up delay-100">
+          <div class="tilt-inner" style="width: 100%;">
+            <div class="popular-badge">Most Popular</div>
+            <h3 style="font-size: var(--text-2xl); text-align: center; color: white; margin-top: 0;">TeleCura Plus</h3>
+            <p style="text-align: center; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Comprehensive individual care</p>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <span style="font-size: var(--text-5xl); font-weight: 800;">$19</span><span style="color: rgba(255,255,255,0.8);">/mo</span>
+            </div>
+            
+            <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; flex-grow: 1; width: 100%;">
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: white; font-size: 1.25rem;"></i> 24/7 Priority Chat</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: white; font-size: 1.25rem;"></i> $20 per video visit</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: white; font-size: 1.25rem;"></i> AI Health Tracking</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: white; font-size: 1.25rem;"></i> Free prescription delivery</li>
+            </ul>
+            
+            <button class="btn btn-primary" style="width: 100%; background: rgba(255,255,255,0.2); margin-top: auto;">Subscribe</button>
+          </div>
+        </div>
+        
+        <!-- Family -->
+        <div class="pricing-card tilt-card reveal reveal-up delay-200">
+          <div class="tilt-inner" style="width: 100%;">
+            <h3 style="font-size: var(--text-2xl); text-align: center;">Family Plan</h3>
+            <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: 2rem;">Cover your loved ones</p>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <span style="font-size: var(--text-5xl); font-weight: 800;">$39</span><span style="color: var(--color-text-secondary);">/mo</span>
+            </div>
+            
+            <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; flex-grow: 1; width: 100%;">
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> Up to 5 members</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> Pediatric access</li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-check-square" style="color: var(--color-primary); font-size: 1.25rem;"></i> Shared health records</li>
+            </ul>
+            
+            <button class="btn btn-outline" style="width: 100%; margin-top: auto;">Select Plan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insurance Partners -->
+  <section class="section" style="background: var(--color-bg-surface); border-top: 1px solid var(--color-border-main);">
+    <div class="container reveal reveal-up">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: var(--text-3xl);">We accept major insurance.</h2>
+      </div>
+      <div class="insurance-grid">
+        <div class="insurance-card magnetic"><div class="insurance-logo"><i class="ph-fill ph-shield-check"></i> CarePlus</div></div>
+        <div class="insurance-card magnetic"><div class="insurance-logo"><i class="ph-fill ph-cross"></i> BlueCross</div></div>
+        <div class="insurance-card magnetic"><div class="insurance-logo"><i class="ph-fill ph-heartbeat"></i> Aetna Health</div></div>
+        <div class="insurance-card magnetic"><div class="insurance-logo"><i class="ph-fill ph-drop"></i> UnitedCare</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer (Same structure as index) -->
+  <footer class="footer">
+    <div class="footer-curve"></div>
+    <div class="container" style="padding-top: 4rem;">
+      <div class="footer-cta reveal reveal-up">
+        <h2 class="text-gradient" style="background: var(--gradient-glow); -webkit-background-clip: text; background-clip: text; color: transparent;">Need help choosing a plan?</h2>
+        <p style="font-size: var(--text-lg); color: var(--color-text-secondary); margin-bottom: 2rem;">Our support team is available 24/7 to answer your questions.</p>
+        <a href="contact.html" class="btn btn-outline magnetic" style="padding: 1.5rem 3rem; font-size: var(--text-lg);">Contact Support <i class="ph ph-chat-circle-dots"></i></a>
+      </div>
+      
+      <div class="footer-grid">
+        <div class="reveal reveal-up">
+          <a href="index.html" class="logo magnetic" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon"><i class="ph-bold ph-heartbeat"></i></div>
+            TeleCura
+          </a>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
+          <div>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-100">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="services.html">How it works</a></li>
+            <li><a href="services.html">Pricing</a></li>
+            <li><a href="#">AI Assistant</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-200">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links reveal reveal-up delay-300">
+          <h4>Newsletter</h4>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">Subscribe to get health tips.</p>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Email" style="padding: 0.5rem 1rem; border-radius: 100px; border: 1px solid var(--color-border-main); background: var(--color-bg-base); width: 100%; color: var(--color-text-primary);">
+            <button class="btn btn-primary magnetic" style="padding: 0.5rem 1rem;"><i class="ph ph-paper-plane-right"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 TeleCura. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
