@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCounters();
   initSliders();
+  initMobileMenu();
 });
 
 /* --------------------------------------------------------------------------
@@ -261,4 +262,42 @@ function initSliders() {
       slide.style.zIndex = i === 0 ? '1' : '0';
     });
   });
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Menu Toggle
+   -------------------------------------------------------------------------- */
+function initMobileMenu() {
+  const mobileToggleBtn = document.getElementById('mobile-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  
+  if (mobileToggleBtn && navLinks) {
+    mobileToggleBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.contains('nav-open');
+      
+      if (isOpen) {
+        // Close menu
+        navLinks.classList.remove('nav-open');
+        mobileToggleBtn.innerHTML = '<i class="ph-bold ph-list"></i>';
+        document.body.classList.remove('menu-open');
+      } else {
+        // Open menu
+        navLinks.classList.add('nav-open');
+        mobileToggleBtn.innerHTML = '<i class="ph-bold ph-x"></i>';
+        document.body.classList.add('menu-open');
+      }
+    });
+
+    // Close menu when a link is clicked
+    const links = navLinks.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) {
+          navLinks.classList.remove('nav-open');
+          mobileToggleBtn.innerHTML = '<i class="ph-bold ph-list"></i>';
+          document.body.classList.remove('menu-open');
+        }
+      });
+    });
+  }
 }
