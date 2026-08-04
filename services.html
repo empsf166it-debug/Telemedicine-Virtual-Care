@@ -240,7 +240,11 @@
       }
       .pricing-grid { grid-template-columns: 1fr; }
       .pricing-card li { justify-content: center; }
-      .insurance-grid { grid-template-columns: 1fr 1fr; }
+      .insurance-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+
+    @media (max-width: 576px) {
+      .insurance-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>

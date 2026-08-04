@@ -108,6 +108,12 @@
     .consult-card.featured i {
       color: white;
     }
+    
+    .consult-card .tilt-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
 
     /* ----------------------------------------------------------------------
        Registration Form
@@ -177,6 +183,10 @@
     
     select.form-control, input[type="date"].form-control {
       color: var(--color-text-primary);
+    }
+    
+    [data-theme="dark"] input[type="date"].form-control::-webkit-calendar-picker-indicator {
+      filter: invert(1);
     }
     
     select.form-control option {
@@ -335,7 +345,9 @@
         <div class="consult-card featured tilt-card reveal reveal-up delay-100">
           <div class="tilt-inner" style="width:100%;">
             <div style="background:var(--gradient-glow); color:white; padding:0.25rem 1rem; border-radius:100px; font-size:var(--text-xs); font-weight:700; text-transform:uppercase; margin-bottom:1rem; display:inline-block;">Recommended</div>
-            <i class="ph-fill ph-video-camera"></i>
+            <div style="width: 100%; display: flex; justify-content: center;">
+              <i class="ph-fill ph-video-camera" style="margin-bottom: 1.5rem;"></i>
+            </div>
             <h3 style="font-size: var(--text-2xl); margin-bottom: 1rem; color: white;">Video Consultation</h3>
             <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">The most comprehensive option. Allows doctors to visually assess symptoms for a more accurate diagnosis.</p>
             <ul style="list-style:none; padding:0; text-align:left; width:100%; margin-bottom: 2rem;">
