@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Get Started | TeleCura</title>
+  <title>TeleCura | Get Started</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,6 +178,11 @@
     select.form-control, input[type="date"].form-control {
       color: var(--color-text-primary);
     }
+    
+    select.form-control option {
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-primary);
+    }
 
     /* ----------------------------------------------------------------------
        FAQ Accordion
@@ -231,6 +237,7 @@
       .steps-grid, .consult-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .reg-form-wrapper { padding: 2rem; }
+      .consult-card ul { text-align: center !important; }
     }
   </style>
 </head>
@@ -481,16 +488,7 @@
   <footer class="footer">
     <div class="footer-curve"></div>
     <div class="container" style="padding-top: 4rem;">
-      <div class="footer-cta reveal reveal-up" style="display: flex; gap: 2rem; justify-content: center; align-items: center; background: var(--color-bg-overlay); padding: 3rem; border-radius: 30px; border: 1px solid var(--color-border-main); max-width: 800px; margin: 0 auto var(--section-padding);">
-        <div style="text-align: left;">
-          <h2 style="font-size: var(--text-3xl); margin-bottom: 0.5rem;">Download Our App</h2>
-          <p style="color: var(--color-text-secondary);">Manage appointments on the go.</p>
-        </div>
-        <div style="display: flex; gap: 1rem;">
-          <button class="btn btn-primary magnetic" style="padding: 1rem 1.5rem;"><i class="ph-fill ph-apple-logo"></i> iOS</button>
-          <button class="btn btn-outline magnetic" style="padding: 1rem 1.5rem;"><i class="ph-fill ph-google-play-logo"></i> Android</button>
-        </div>
-      </div>
+
       
       <div class="footer-grid">
         <div class="reveal reveal-up">
@@ -500,7 +498,7 @@
           </a>
           <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
           <div>
-            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-x-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
           </div>
@@ -538,9 +536,12 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 TeleCura. All rights reserved.</p>
-        <div style="display: flex; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
+          <button class="btn btn-primary magnetic" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to Top">
+            <i class="ph-bold ph-arrow-up"></i>
+          </button>
         </div>
       </div>
     </div>

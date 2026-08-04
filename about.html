@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | TeleCura</title>
+  <title>TeleCura | About Us</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +34,7 @@
     /* ----------------------------------------------------------------------
        Company Story
        ---------------------------------------------------------------------- */
-    .story-section {
+    .story-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4rem;
@@ -43,7 +44,7 @@
     
     .story-images {
       position: relative;
-      height: 600px;
+      height: 500px;
     }
     
     .story-img-main {
@@ -198,8 +199,8 @@
       margin-bottom: 1.5rem;
     }
 
-    @media (max-width: 992px) {
-      .story-section { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
       .story-images { height: 400px; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .awards-grid { grid-template-columns: 1fr; }
@@ -248,7 +249,7 @@
   <!-- Story -->
   <section class="section container">
     <div class="story-grid">
-      <div class="story-visuals reveal reveal-left parallax" data-speed="0.05">
+      <div class="story-images reveal reveal-left parallax" data-speed="0.05">
         <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800" alt="Clinic" class="story-img-main">
         <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=600" alt="Doctor" class="story-img-sub anim-float">
       </div>
@@ -392,7 +393,7 @@
           </a>
           <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
           <div>
-            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-x-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
           </div>
@@ -430,9 +431,12 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 TeleCura. All rights reserved.</p>
-        <div style="display: flex; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
+          <button class="btn btn-primary magnetic" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to Top">
+            <i class="ph-bold ph-arrow-up"></i>
+          </button>
         </div>
       </div>
     </div>

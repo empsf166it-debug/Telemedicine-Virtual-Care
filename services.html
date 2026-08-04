@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | TeleCura</title>
+  <title>TeleCura | Services</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,6 +239,8 @@
         gap: 3rem;
       }
       .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card li { justify-content: center; }
+      .insurance-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -436,7 +439,7 @@
           </a>
           <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
           <div>
-            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-x-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
           </div>
@@ -474,9 +477,12 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 TeleCura. All rights reserved.</p>
-        <div style="display: flex; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
+          <button class="btn btn-primary magnetic" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to Top">
+            <i class="ph-bold ph-arrow-up"></i>
+          </button>
         </div>
       </div>
     </div>

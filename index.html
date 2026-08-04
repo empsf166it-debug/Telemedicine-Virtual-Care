@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TeleCura | Premium Virtual Care</title>
-  
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -65,8 +65,8 @@
     /* Complex Overlapping Glass Cards */
     .hero-card-main {
       position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
+      inset: 0;
+      margin: auto;
       width: 85%;
       height: 85%;
       z-index: 2;
@@ -224,12 +224,15 @@
        3D Doctors
        ---------------------------------------------------------------------- */
     .doctors-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 3rem;
     }
     
     .doc-card {
+      flex: 1 1 300px;
+      max-width: 400px;
       padding: 1.5rem;
       background: var(--color-bg-surface);
       border-radius: 24px;
@@ -260,17 +263,40 @@
       color: white;
     }
     
-    .app-phone {
-      width: 350px;
-      border-radius: 40px;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-      border: 10px solid #000;
+    .app-showcase-img {
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      margin: 0 auto;
     }
 
-    @media (max-width: 992px) {
+    @media (max-width: 1024px) {
+      .hero-premium {
+        min-height: auto;
+        padding-top: 140px;
+        padding-bottom: 60px;
+        align-items: flex-start;
+      }
       .hero-grid, .ai-grid, .app-showcase { grid-template-columns: 1fr; }
       .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 300px; }
-      .hero-visuals { height: 500px; }
+      .hero-visuals { height: 450px; }
+      .hero-actions { flex-direction: column; }
+      .hero-card-floating-1 { right: 0; width: 200px; }
+      .hero-card-floating-2 { left: 0; }
+      
+      .ai-section {
+        margin: 2rem 1rem;
+        padding: 3rem 1.5rem;
+        border-radius: 30px;
+      }
+      .app-showcase {
+        margin: 2rem 1rem 6rem 1rem;
+        padding: 3rem 1.5rem;
+        border-radius: 30px;
+      }
+      .app-showcase-img {
+        max-width: 250px;
+      }
     }
   </style>
 </head>
@@ -378,7 +404,7 @@
           <li style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;"><i class="ph-fill ph-brain" style="color: var(--color-secondary); font-size: 1.5rem;"></i> Smart Symptom Checker</li>
           <li style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;"><i class="ph-fill ph-chart-line-up" style="color: var(--color-secondary); font-size: 1.5rem;"></i> Predictive Health Analytics</li>
         </ul>
-        <button class="btn btn-outline magnetic" style="color: white; border-color: rgba(255,255,255,0.3);">Learn More</button>
+        <button class="btn btn-outline-light magnetic">Learn More</button>
       </div>
       <div class="ai-visual reveal reveal-scale delay-200">
         <div class="glass-panel" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); padding: 2rem;">
@@ -461,9 +487,9 @@
     <div class="reveal reveal-right delay-200">
       <h2 style="font-size: var(--text-4xl); color: white; margin-bottom: 1rem;">Healthcare in Your Pocket.</h2>
       <p style="font-size: var(--text-lg); margin-bottom: 2rem; opacity: 0.9;">Download the TeleCura app to book appointments, track your vitals, and access your medical records securely on the go.</p>
-      <div style="display: flex; gap: 1rem;">
-        <button class="btn btn-outline magnetic" style="color: white; border-color: rgba(255,255,255,0.5);"><i class="ph-fill ph-apple-logo"></i> App Store</button>
-        <button class="btn btn-outline magnetic" style="color: white; border-color: rgba(255,255,255,0.5);"><i class="ph-fill ph-google-play-logo"></i> Google Play</button>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button class="btn btn-outline-light magnetic"><i class="ph-fill ph-apple-logo"></i> App Store</button>
+        <button class="btn btn-outline-light magnetic"><i class="ph-fill ph-google-play-logo"></i> Google Play</button>
       </div>
     </div>
   </section>
@@ -532,7 +558,7 @@
           </a>
           <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Premium virtual healthcare designed for the modern world.</p>
           <div>
-            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="#" class="social-circle magnetic"><i class="ph-fill ph-x-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-linkedin-logo"></i></a>
             <a href="#" class="social-circle magnetic"><i class="ph-fill ph-instagram-logo"></i></a>
           </div>
@@ -570,9 +596,12 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 TeleCura. All rights reserved.</p>
-        <div style="display: flex; gap: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
+          <button class="btn btn-primary magnetic" style="width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to Top">
+            <i class="ph-bold ph-arrow-up"></i>
+          </button>
         </div>
       </div>
     </div>

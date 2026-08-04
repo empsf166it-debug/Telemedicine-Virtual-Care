@@ -3,6 +3,11 @@
    Custom Cursors, Magnetic Elements, Parallax, 3D Hover, Observer
    ========================================================================== */
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initMagneticElements();
@@ -12,6 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initSliders();
   initMobileMenu();
+  
+  // Remove page-enter class after animation finishes (1s) to restore fixed positioning context
+  setTimeout(() => {
+    document.body.classList.remove('page-enter');
+  }, 1000);
 });
 
 /* --------------------------------------------------------------------------
@@ -96,6 +106,8 @@ function initCustomCursor() {
    Magnetic Elements
    -------------------------------------------------------------------------- */
 function initMagneticElements() {
+  if (window.matchMedia("(hover: none)").matches) return;
+
   const magnets = document.querySelectorAll('.magnetic');
   
   magnets.forEach(magnet => {
